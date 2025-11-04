@@ -1,0 +1,149 @@
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.stage.Stage;
+
+public class StudentProfileApp extends Application {
+
+    private static final String FONT_FAMILY = "Arial";
+
+    @Override
+    public void start(Stage primaryStage) {
+        VBox root = new VBox(20);
+        root.setPadding(new Insets(30));
+        root.setBackground(new Background(new BackgroundFill(Color.rgb(240, 240, 240), CornerRadii.EMPTY, Insets.EMPTY)));
+
+        Label titleLabel = new Label("Student Profile");
+        titleLabel.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 24));
+        titleLabel.setTextFill(Color.web("#333"));
+
+        Label termLabel = new Label("ENROLLED SY-TERM: 2025-2026-1ST SEM");
+        termLabel.setFont(Font.font(FONT_FAMILY, 14));
+        termLabel.setTextFill(Color.web("#555"));
+
+        Circle termIcon = new Circle(8);
+        termIcon.setFill(Color.web("#888"));
+        termIcon.setStyle("-fx-fill: #9CA3AF;");
+
+        StackPane iconWrapper = new StackPane(termIcon, new Label("1"));
+        iconWrapper.setAlignment(Pos.CENTER);
+        iconWrapper.setStyle("-fx-background-color: #D1D5DB; -fx-background-radius: 100%; -fx-min-width: 24px; -fx-min-height: 24px;");
+        ((Label)iconWrapper.getChildren().get(1)).setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 10));
+
+        Label profileSubtitle = new Label("Student Profile");
+        profileSubtitle.setFont(Font.font(FONT_FAMILY, 12));
+        profileSubtitle.setTextFill(Color.web("#9CA3AF"));
+
+        VBox termDetails = new VBox(0, termLabel, profileSubtitle);
+        HBox termHeader = new HBox(10, iconWrapper, termDetails);
+        termHeader.setAlignment(Pos.CENTER_LEFT);
+        termHeader.setPadding(new Insets(0, 0, 10, 0));
+
+        HBox contentArea = new HBox(20);
+
+        VBox leftColumn = new VBox(20);
+
+        ImageView profileView = new ImageView(new Image("https://placehold.co/100x100/A52A2A/FFFFFF/png?text=JD"));
+        profileView.setFitHeight(100);
+        profileView.setFitWidth(100);
+        profileView.setClip(new Circle(50, 50, 50));
+        
+        VBox nameCard = createCard("Student's Name");
+        nameCard.getChildren().addAll(
+                createDataRow("First Name:", "Josh Daniel"),
+                createDataRow("Last Name:", "Uy"),
+                createDataRow("Middle Name:", "Israel")
+        );
+
+        leftColumn.getChildren().addAll(profileView, nameCard);
+        leftColumn.setAlignment(Pos.TOP_LEFT);
+
+        VBox rightColumn = new VBox(20);
+
+        VBox descCard = createCard("Student's Descriptions");
+        descCard.getChildren().addAll(
+                createDataRow("Gender:", "Male"),
+                createDataRow("Birth Date:", "May 27, 2004"),
+                createDataRow("Nationality:", "Filipino"),
+                createDataRow("Mobile No.:", "09*********")
+        );
+
+        VBox courseCard = createCard("Student's Course Application");
+        courseCard.getChildren().addAll(
+                createDataRow("Application Status:", "Undergraduate"),
+                createDataRow("Course:", "BSIT"),
+                createDataRow("Year:", "2nd Year"),
+                createDataRow("School ID:", "20251234567"),
+                createDataRow("Course Program:", "Regular"),
+                createStyledDataRow("Admission Status:", "Incomplete", "-fx-text-fill: red; -fx-font-weight: bold;")
+        );
+
+        rightColumn.getChildren().addAll(descCard, courseCard);
+        
+        contentArea.getChildren().addAll(leftColumn, rightColumn);
+        HBox.setHgrow(leftColumn, Priority.ALWAYS);
+        HBox.setHgrow(rightColumn, Priority.ALWAYS);
+
+        root.getChildren().addAll(titleLabel, termHeader, contentArea);
+
+        Scene scene = new Scene(root, 700, 750);
+        primaryStage.setTitle("Student Profile Viewer");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    private VBox createCard(String titleText) {
+        Label title = new Label(titleText);
+        title.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 16));
+        title.setPadding(new Insets(0, 0, 10, 0));
+        title.setTextFill(Color.web("#333"));
+
+        VBox card = new VBox(5);
+        card.setPadding(new Insets(15));
+        
+        card.setStyle("-fx-background-color: white; " +
+                      "-fx-background-radius: 8px; " +
+                      "-fx-border-color: #D1D5DB; " +
+                      "-fx-border-radius: 8px; " +
+                      "-fx-border-width: 1px; " +
+                      "-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+        );
+        card.getChildren().add(title);
+        
+        return card;
+    }
+
+    private HBox createDataRow(String key, String value) {
+        return createStyledDataRow(key, value, "-fx-font-weight: normal;");
+    }
+
+    private HBox createStyledDataRow(String key, String value, String valueStyle) {
+        Label keyLabel = new Label(key);
+        keyLabel.setFont(Font.font(FONT_FAMILY, 14));
+        keyLabel.setTextFill(Color.web("#555"));
+        
+        Label valueLabel = new Label(value);
+        valueLabel.setFont(Font.font(FONT_FAMILY, 14));
+        valueLabel.setStyle(valueStyle);
+        valueLabel.setTextFill(Color.web("#333"));
+
+        HBox row = new HBox(5);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getChildren().addAll(keyLabel, valueLabel);
+        
+        return row;
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
